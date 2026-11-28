@@ -90,5 +90,6 @@ app.MapMediaEndpoints();
 app.MapInquiryEndpoints();
 app.MapPromoEndpoints();
 app.MapAssistenzaEndpoints();
+app.MapChiSiamoEndpoints();
 
 app.Run();

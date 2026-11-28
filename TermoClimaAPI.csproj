@@ -49,13 +49,14 @@
     <Content Update="wwwroot\uploads\**" CopyToPublishDirectory="Never" />
 
     <!--
-      Pages published from the admin (/admin/promo, /admin/assistenza) live in
+      Pages published from the admin (/admin/promo, /admin/assistenza, /admin/chi-siamo) live in
       wwwroot and are replaced at runtime. Excluding them from publishes keeps a
       redeploy from reverting them to the repo version. They must already exist on
       the server (they do); for a brand-new server, upload both files once by hand.
     -->
     <Content Update="wwwroot\promozione.html" CopyToPublishDirectory="Never" />
     <Content Update="wwwroot\assistenza.html" CopyToPublishDirectory="Never" />
+    <Content Update="wwwroot\chi-siamo.html" CopyToPublishDirectory="Never" />
 
     <MsDeploySkipRules Include="SkipDeleteDbJson">
       <ObjectName>filePath</ObjectName>
@@ -71,6 +72,12 @@
     <MsDeploySkipRules Include="SkipDeleteAssistenzaHtml">
       <ObjectName>filePath</ObjectName>
       <AbsolutePath>wwwroot\\assistenza\.html</AbsolutePath>
+      <Apply>Destination</Apply>
+    </MsDeploySkipRules>
+
+    <MsDeploySkipRules Include="SkipDeleteChiSiamoHtml">
+      <ObjectName>filePath</ObjectName>
+      <AbsolutePath>wwwroot\\chi-siamo\.html</AbsolutePath>
       <Apply>Destination</Apply>
     </MsDeploySkipRules>
 
@@ -106,6 +113,17 @@
       <AbsolutePath>AssistenzaBackups\\.*</AbsolutePath>
       <Apply>Destination</Apply>
     </MsDeploySkipRules>
+
+    <MsDeploySkipRules Include="SkipDeleteChiSiamoBackupsFolder">
+      <ObjectName>dirPath</ObjectName>
+      <AbsolutePath>ChiSiamoBackups</AbsolutePath>
+      <Apply>Destination</Apply>
+    </MsDeploySkipRules>
+    <MsDeploySkipRules Include="SkipDeleteChiSiamoBackupsFiles">
+      <ObjectName>filePath</ObjectName>
+      <AbsolutePath>ChiSiamoBackups\\.*</AbsolutePath>
+      <Apply>Destination</Apply>
+    </MsDeploySkipRules>
   </ItemGroup>
   <ItemGroup>
     <None Update="SecureAdmin\dashboard.html">
@@ -124,6 +142,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="SecureAdmin\publish-assistenza.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="SecureAdmin\publish-chi-siamo.html">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
