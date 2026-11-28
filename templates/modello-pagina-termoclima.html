@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TermoClima</title>
+
+  <!--
+    MODELLO DI PAGINA TERMOCLIMA
+    Pubblicabile da /admin/promo, /admin/assistenza o /admin/chi-siamo.
+    Menu e piè di pagina del sito vengono aggiunti automaticamente.
+
+    COME SI USA
+    1. Salva questo file, aprilo con un editor di testo (Blocco note va bene).
+    2. Cambia solo i testi, i link e i nomi delle immagini (vedi i commenti «MODIFICA»).
+    3. Pubblica il file dalla pagina di amministrazione scelta.
+    Le immagini vanno prima caricate da /admin/images: poi usa /uploads/NOME_FILE.
+  -->
+
+  <!-- Stile del sito: font, colori, pulsanti. Non togliere questa riga. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+
+  <style>
+    /* Layout della pagina (usa i colori del sito). Di solito non serve modificarlo. */
+    body { margin: 0; }
+    .t-wrap { max-width: 1140px; margin: 0 auto; padding: 40px 24px 72px; }
+    .t-section { margin: 0 0 56px; }
+    .t-title { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 14px; }
+    .t-h2 { font-size: 1.35rem; font-weight: 700; margin: 0 0 10px; }
+    .t-lead { color: var(--muted); font-size: 1.05rem; max-width: 62ch; margin: 0 0 12px; }
+    .t-text { color: var(--ink); max-width: 68ch; margin: 0 0 12px; }
+    .t-split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    .t-split img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); display: block; }
+    .t-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .t-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+    .t-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .t-card p { margin: 0; color: var(--muted); }
+    .t-cta { background: var(--brand); color: #fff; border-radius: 14px; padding: 32px; text-align: center; }
+    .t-cta h2 { margin: 0 0 8px; font-size: 1.4rem; }
+    .t-cta p { margin: 0 0 18px; opacity: .92; }
+    .t-cta .button { background: #fff; color: var(--brand-dark); border-color: #fff; }
+    @media (max-width: 720px) { .t-split { grid-template-columns: 1fr; } .t-wrap { padding: 28px 16px 56px; } }
+  </style>
+</head>
+<body>
+  <div class="t-wrap">
+
+    <!-- ============ INTESTAZIONE DELLA PAGINA ============ -->
+    <section class="t-section">
+      <!-- MODIFICA: piccola etichetta sopra il titolo -->
+      <p class="eyebrow">Supporto tecnico</p>
+      <!-- MODIFICA: titolo della pagina -->
+      <h1 class="t-title">Titolo della pagina</h1>
+      <!-- MODIFICA: testo introduttivo -->
+      <p class="t-lead">Scrivi qui una breve introduzione: una o due frasi che spiegano di cosa parla la pagina.</p>
+    </section>
+
+    <!-- ============ TESTO + IMMAGINE (puoi duplicare o togliere questo blocco) ============ -->
+    <section class="t-section t-split">
+      <div>
+        <h2 class="t-h2">Sottotitolo</h2>
+        <p class="t-text">Primo paragrafo. Descrivi il servizio, il prodotto o la promozione in modo semplice e chiaro.</p>
+        <p class="t-text">Secondo paragrafo. Per andare a capo in un nuovo paragrafo copia una riga come questa.</p>
+        <!-- MODIFICA: testo e indirizzo del pulsante (es. /index.html per il catalogo) -->
+        <p><a class="button button-primary" href="/index.html">Vai ai prodotti</a></p>
+      </div>
+      <!-- MODIFICA: immagine caricata da /admin/images (scrivi /uploads/NOME_FILE) -->
+      <img src="/uploads/ENERGY_PELLETS.webp" alt="Descrizione dell'immagine" />
+    </section>
+
+    <!-- ============ TRE SCHEDE (puoi aggiungerne o toglierne) ============ -->
+    <section class="t-section">
+      <h2 class="t-h2">I nostri punti di forza</h2>
+      <div class="t-cards">
+        <div class="t-card">
+          <h3>Primo punto</h3>
+          <p>Breve descrizione del primo punto di forza.</p>
+        </div>
+        <div class="t-card">
+          <h3>Secondo punto</h3>
+          <p>Breve descrizione del secondo punto di forza.</p>
+        </div>
+        <div class="t-card">
+          <h3>Terzo punto</h3>
+          <p>Breve descrizione del terzo punto di forza.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INVITO ALL'AZIONE (contatto) ============ -->
+    <section class="t-section t-cta">
+      <!-- MODIFICA: titolo e testo -->
+      <h2>Hai bisogno di aiuto?</h2>
+      <p>Contattaci: ti rispondiamo il prima possibile.</p>
+      <!-- MODIFICA: sostituisci +390000000000 con il tuo numero (oppure usa mailto:indirizzo@esempio.it per l'email) -->
+      <a class="button" href="tel:+390000000000">Chiamaci</a>
+    </section>
+
+  </div>
+</body>
+</html>
