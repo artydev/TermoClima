@@ -1,8 +1,10 @@
 namespace JsonServer.Endpoints
 {
     /// <summary>
-    /// Publishing/backup/restore for a standalone HTML page in wwwroot
-    /// (e.g. a Canva export). One instance per page: promozione, assistenza.
+    /// Publishing/backup/restore for a standalone HTML page (e.g. a Canva export).
+    /// One instance per page: promozione, assistenza, chi-siamo. The published file is
+    /// stored in wwwroot/content/ and Program.cs shows it inside the site shell
+    /// (header + footer) at /{liveFileName}. Deleting it falls back to the original page.
     /// All routes require the admin cookie.
     /// </summary>
     public static class PagePublisherEndpoints
@@ -10,14 +12,14 @@ namespace JsonServer.Endpoints
         private const int MaxBackups = 10;
 
         /// <param name="routePrefix">e.g. "/api/promo"</param>
-        /// <param name="liveFileName">file in wwwroot, e.g. "promozione.html"</param>
+        /// <param name="liveFileName">published file name in wwwroot/content, e.g. "promozione.html"</param>
         /// <param name="backupFolder">folder next to the app, e.g. "PromoBackups"</param>
         /// <param name="backupPrefix">backup file name prefix, e.g. "promozione"</param>
         public static void MapPagePublisher(this IEndpointRouteBuilder app,
             string routePrefix, string liveFileName, string backupFolder, string backupPrefix)
         {
             string BackupDir() => Path.Combine(Directory.GetCurrentDirectory(), backupFolder);
-            string LivePath() => Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", liveFileName);
+            string LivePath() => Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "content", liveFileName);
 
             void BackupCurrent()
             {
@@ -54,10 +56,20 @@ namespace JsonServer.Endpoints
                     return Results.BadRequest(new { error = "Il file non sembra una pagina HTML valida." });
 
                 BackupCurrent();
+                Directory.CreateDirectory(Path.GetDirectoryName(LivePath())!);
                 await File.WriteAllTextAsync(LivePath(), content);
 
                 return Results.Ok(new { published = true });
             }).DisableAntiforgery();
+
+            // Remove the published file so the original page of the site shows again (backed up first).
+            group.MapDelete("/publish", () =>
+            {
+                if (!File.Exists(LivePath())) return Results.NotFound();
+                BackupCurrent();
+                File.Delete(LivePath());
+                return Results.Ok(new { reset = true });
+            });
 
             group.MapGet("/backups", () =>
             {
@@ -86,6 +98,7 @@ namespace JsonServer.Endpoints
 
                 // Back up whatever's currently live first, so a restore is itself undoable.
                 BackupCurrent();
+                Directory.CreateDirectory(Path.GetDirectoryName(LivePath())!);
                 File.Copy(backupPath, LivePath(), overwrite: true);
 
                 return Results.Ok(new { restored = true });

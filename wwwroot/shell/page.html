@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <title>TermoClima</title>
+</head>
+<body>
+  <!--
+    Shell for pages published from the admin (/admin/promo, /admin/assistenza, /admin/chi-siamo).
+    The server serves this file in place of /promozione.html, /assistenza.html or /chi-siamo.html
+    when /content/<slug>.html exists. It adds the site header and footer around the published
+    file, which is shown in an iframe so its styles can't affect the rest of the site.
+  -->
+  <div id="header-root"></div>
+
+  <main class="main" id="top">
+    <iframe id="page-frame" title="Contenuto" style="display:block;width:100%;border:0;min-height:60vh" scrolling="no"></iframe>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script type="module">
+    import { renderHeader } from '/assets/js/header.js';
+    import { renderFooter } from '/assets/js/footer.js';
+
+    const TITLES = { 'promozione': 'Promozione', 'assistenza': 'Assistenza', 'chi-siamo': 'Chi Siamo' };
+    const slug = location.pathname.split('/').pop().replace(/\.html$/i, '').toLowerCase();
+
+    document.title = `TermoClima — ${TITLES[slug] || ''}`.trim();
+    renderHeader(slug);
+    renderFooter();
+
+    const frame = document.getElementById('page-frame');
+
+    function fit() {
+      try {
+        const doc = frame.contentDocument;
+        if (!doc || !doc.documentElement) return;
+        const h = Math.max(doc.documentElement.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
+        if (h && Math.abs(frame.offsetHeight - h) > 1) frame.style.height = h + 'px';
+      } catch { /* cross-origin: leave default height */ }
+    }
+
+    frame.addEventListener('load', () => {
+      try {
+        const doc = frame.contentDocument;
+        // Links inside the published page open in the full window, not inside the frame.
+        doc.querySelectorAll('a[href]').forEach(a => { if (!a.target) a.target = '_top'; });
+        if ('ResizeObserver' in window) new ResizeObserver(fit).observe(doc.documentElement);
+      } catch { /* ignore */ }
+      fit();
+      setTimeout(fit, 500);
+      setTimeout(fit, 2000);
+    });
+    window.addEventListener('resize', fit);
+
+    frame.src = `/content/${slug}.html`;
+  </script>
+</body>
+</html>

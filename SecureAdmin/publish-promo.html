@@ -113,7 +113,7 @@
     <div class="container">
         <p><a href="/admin/dashboard">← Torna alla dashboard</a></p>
         <h1>Pubblica pagina Promozione</h1>
-        <p class="empty-note">Carica il file .html esportato (es. da Canva). La pagina attuale viene salvata automaticamente come backup prima di essere sostituita.</p>
+        <p class="empty-note">Carica il file .html esportato (es. da Canva). La pagina attuale viene salvata automaticamente come backup prima di essere sostituita. Il menu e il piè di pagina del sito vengono aggiunti automaticamente attorno al tuo file.</p>
 
         <div class="panel">
             <div class="upload-zone">
@@ -125,6 +125,7 @@
             </div>
             <p style="margin-top:1.25rem">
                 <a href="/promozione.html" target="_blank">→ Vedi la pagina live attuale</a>
+                <button class="btn-outline" onclick="resetPage()" style="margin-left:1rem">Torna alla versione originale del sito</button>
             </p>
         </div>
 
@@ -176,6 +177,19 @@
                 loadBackups();
             } else {
                 alert('Ripristino non riuscito.');
+            }
+        }
+
+        async function resetPage() {
+            if (!confirm('Tornare alla versione originale del sito? La pagina pubblicata attuale verrà salvata come backup.')) return;
+            const res = await fetch('/api/promo/publish', { method: 'DELETE' });
+            if (res.ok) {
+                alert('Pagina originale ripristinata.');
+                loadBackups();
+            } else if (res.status === 404) {
+                alert('Nessuna pagina pubblicata: è già attiva la versione originale.');
+            } else {
+                alert('Operazione non riuscita.');
             }
         }
 
