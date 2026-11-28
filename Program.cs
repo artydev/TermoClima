@@ -35,6 +35,26 @@ builder.Services.Configure<AdminSettings>(builder.Configuration.GetSection("Admi
 var app = builder.Build();
 
 // --- Middleware Pipeline ---
+
+// Pages published from the admin live in wwwroot/content/<slug>.html. When one exists, the
+// public URL (/promozione.html, /assistenza.html, /chi-siamo.html) serves the site shell
+// (header + footer around the published file). Otherwise the original page is served.
+var shellPages = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "promozione", "assistenza", "chi-siamo" };
+app.Use(async (ctx, next) =>
+{
+    var path = ctx.Request.Path.Value ?? "";
+    if (path.Length > 6 && path.EndsWith(".html", StringComparison.OrdinalIgnoreCase) && path.IndexOf('/', 1) < 0)
+    {
+        var slug = path[1..^5].ToLowerInvariant();
+        if (shellPages.Contains(slug) &&
+            File.Exists(Path.Combine(app.Environment.WebRootPath, "content", slug + ".html")))
+        {
+            ctx.Request.Path = "/shell/page.html";
+        }
+    }
+    await next();
+});
+
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();

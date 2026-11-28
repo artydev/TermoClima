@@ -47,6 +47,8 @@
   <ItemGroup>
     <Content Update="db.json" CopyToPublishDirectory="Never" />
     <Content Update="wwwroot\uploads\**" CopyToPublishDirectory="Never" />
+    <!-- Pages published from the admin (shown inside the site shell). Server-managed data. -->
+    <Content Update="wwwroot\content\**" CopyToPublishDirectory="Never" />
 
     <!--
       Pages published from the admin (/admin/promo, /admin/assistenza, /admin/chi-siamo) live in
@@ -78,6 +80,17 @@
     <MsDeploySkipRules Include="SkipDeleteChiSiamoHtml">
       <ObjectName>filePath</ObjectName>
       <AbsolutePath>wwwroot\\chi-siamo\.html</AbsolutePath>
+      <Apply>Destination</Apply>
+    </MsDeploySkipRules>
+
+    <MsDeploySkipRules Include="SkipDeleteContentFolder">
+      <ObjectName>dirPath</ObjectName>
+      <AbsolutePath>wwwroot\\content</AbsolutePath>
+      <Apply>Destination</Apply>
+    </MsDeploySkipRules>
+    <MsDeploySkipRules Include="SkipDeleteContentFiles">
+      <ObjectName>filePath</ObjectName>
+      <AbsolutePath>wwwroot\\content\\.*</AbsolutePath>
       <Apply>Destination</Apply>
     </MsDeploySkipRules>
 

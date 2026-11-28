@@ -431,3 +431,5 @@ FodyWeavers.xsd
 agent_memory/
 # Agent debug transcripts
 debug.json
+# Pages published from the admin (runtime data)
+wwwroot/content/
