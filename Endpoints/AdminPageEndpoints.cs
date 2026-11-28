@@ -2,7 +2,7 @@ namespace JsonServer.Endpoints
 {
     /// <summary>
     /// Serves the SecureAdmin/*.html pages, gated behind the same cookie
-    /// authentication as the admin APIs (/api/promo, /api/assistenza, /api/media).
+    /// authentication as the admin APIs (/api/promo, /api/assistenza, /api/chi-siamo, /api/media).
     /// </summary>
     public static class AdminPageEndpoints
     {
@@ -14,6 +14,7 @@ namespace JsonServer.Endpoints
             adminGroup.MapGet("/images", (HttpContext ctx) => ServeAdminPage(ctx, "image-manager.html"));
             adminGroup.MapGet("/promo", (HttpContext ctx) => ServeAdminPage(ctx, "publish-promo.html"));
             adminGroup.MapGet("/assistenza", (HttpContext ctx) => ServeAdminPage(ctx, "publish-assistenza.html"));
+            adminGroup.MapGet("/chi-siamo", (HttpContext ctx) => ServeAdminPage(ctx, "publish-chi-siamo.html"));
             adminGroup.MapGet("/orders", (HttpContext ctx) => ServeAdminPage(ctx, "orders.html"));
         }
 
